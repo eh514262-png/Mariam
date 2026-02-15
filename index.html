@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartLink — Valentine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Cairo',sans-serif;
+background:linear-gradient(135deg,#5a0000,#9b0000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.container{
+width:95%;
+max-width:420px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,0.4);
+overflow-y:auto;
+max-height:90vh;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+margin:15px 0;
+font-size:16px;
+text-align:center;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:15px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:12px;
+font-weight:bold;
+}
+
+.hidden{display:none;}
+
+.timer{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-bottom:20px;
+}
+
+.box{
+background:rgba(255,255,255,0.15);
+padding:18px;
+border-radius:18px;
+font-size:20px;
+font-weight:bold;
+}
+
+.envelope{
+background:#8b0000;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+cursor:pointer;
+font-size:20px;
+}
+.envelope:before{
+content:"✉️";
+font-size:45px;
+display:block;
+margin-bottom:10px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.messageBox,.videoBox{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#8b0000;
+padding:25px;
+border-radius:20px;
+display:none;
+z-index:999;
+width:85%;
+text-align:center;
+}
+
+#text{
+min-height:120px;
+white-space:pre-line;
+font-size:18px;
+}
+
+video{
+width:300px;
+border-radius:20px;
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:fall 6s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-100px);opacity:1}
+100%{transform:translateY(100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="container">
+<h2>❤️ عيد الحب</h2>
+<p>جاهزة يا مريم؟</p>
+<input type="password" id="pass" placeholder="اكتبي الباسورد">
+<button onclick="check()">دوسي هنا لفتح قلبي ←</button>
+</div>
+
+<div id="main" class="container hidden">
+
+<div class="timer">
+<div class="box"><span id="days">0</span><br>أيام</div>
+<div class="box"><span id="months">0</span><br>شهور</div>
+<div class="box"><span id="years">0</span><br>سنين</div>
+<div class="box"><span id="hours">0</span><br>ساعات</div>
+<div class="box"><span id="minutes">0</span><br>دقائق</div>
+<div class="box"><span id="seconds">0</span><br>ثواني</div>
+</div>
+
+<div class="envelope" onclick="playSong()">
+أغنيتنا
+<audio id="song">
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="gallery">
+<img src="1.jpg">
+<img src="2.jpg">
+<img src="3.jpg">
+<img src="4.jpg">
+</div>
+
+<button onclick="openMessage()">💌 افتحي الرسالة يا مريم</button>
+<button onclick="openVideo()">▶ تشغيل الفيديو</button>
+
+<h3>بحبك انتي وبس يا مريم ❤️</h3>
+
+</div>
+
+<div class="messageBox" id="msg">
+<h3>💖 لمريم</h3>
+<p id="text"></p>
+<button onclick="closeMessage()">إغلاق</button>
+</div>
+
+<div class="videoBox" id="videoBox">
+<video id="myVideo" controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+<br><br>
+<button onclick="closeVideo()">إغلاق</button>
+</div>
+
+<script>
+function check(){
+if(document.getElementById("pass").value==="ME"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+}else{
+alert("الباسورد غلط 😢");
+}
+}
+
+function playSong(){
+document.getElementById("song").play();
+}
+
+let startDate=new Date("2023-02-14");
+
+function updateTimer(){
+let now=new Date();
+let diff=now-startDate;
+
+let seconds=Math.floor(diff/1000)%60;
+let minutes=Math.floor(diff/60000)%60;
+let hours=Math.floor(diff/3600000)%24;
+let days=Math.floor(diff/86400000);
+let months=Math.floor(days/30);
+let years=Math.floor(days/365);
+
+document.getElementById("seconds").innerText=seconds;
+document.getElementById("minutes").innerText=minutes;
+document.getElementById("hours").innerText=hours;
+document.getElementById("days").innerText=days;
+document.getElementById("months").innerText=months;
+document.getElementById("years").innerText=years;
+}
+setInterval(updateTimer,1000);
+
+let message="يا مريم ❤️\n\nانتي اجمل حاجة حصلتلي،\nضحكتك بتنور أيامي،\nوجودك في حياتي نعمة كبيرة.\n\nبحبك أكتر من أي كلام يتقال 💖";
+
+function openMessage(){
+document.getElementById("msg").style.display="block";
+let i=0;
+document.getElementById("text").innerHTML="";
+function type(){
+if(i<message.length){
+document.getElementById("text").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+}
+
+function closeMessage(){
+document.getElementById("msg").style.display="none";
+}
+
+function openVideo(){
+document.getElementById("videoBox").style.display="block";
+}
+
+function closeVideo(){
+let vid=document.getElementById("myVideo");
+vid.pause();
+vid.currentTime=0;
+document.getElementById("videoBox").style.display="none";
+}
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
